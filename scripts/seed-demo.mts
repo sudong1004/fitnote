@@ -106,7 +106,7 @@ async function main() {
   const trainer = await prisma.trainerProfile.create({
     data: {
       userId: trainerUser.id,
-      displayName: "준호 트레이너",
+      displayName: "준호",
       bio: "체형 교정과 근력 향상을 함께 봅니다.",
       specialty: "재활 · 근력",
       careerYears: 6,

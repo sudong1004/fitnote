@@ -278,7 +278,7 @@ export default async function TrainerHomePage() {
         <section>
           <div className="mx-1 mt-2 mb-0.5 flex items-center justify-between gap-3">
             <h2 className="flex items-center gap-1.5 text-[1.0625rem] font-extrabold">
-              확인 필요한 회원
+              확인할 일
               <span className="rounded-full bg-status-urgent-bg px-2 py-px text-xs font-bold text-status-urgent tabular-nums">
                 {totalAttentionCount}
               </span>

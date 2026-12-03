@@ -604,7 +604,9 @@ export default async function TrainerMemberPage({
                       <span className="min-w-0 flex-1">
                         <b className="block truncate text-[0.8125rem]">{session.sessionNumber}회차 수업</b>
                         <span className="block truncate text-[0.6875rem] text-muted-foreground tabular-nums">
-                          운동 {session.exerciseCount}개 · {session.setCount}세트
+                          {session.exerciseCount > 0
+                            ? `운동 ${session.exerciseCount}개 · ${session.setCount}세트`
+                            : "기록한 운동 없음"}
                           {session.journalStatus === "PUBLISHED" ? " · 알림장 보냄" : ""}
                         </span>
                       </span>

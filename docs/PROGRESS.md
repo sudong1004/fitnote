@@ -2565,6 +2565,20 @@ Supabase 보안 점검(`get_advisors`)에서 `EmailVerificationToken` 한 테이
 - **배포**: 운영 DB 에는 이미 적용돼 있다. 이 마이그레이션이 `migrate deploy` 로 다시 돌아도 같은 문장이라 문제없다(몇 번을 돌려도 같은 결과)
 - 테스트: 통합 176개(+1 `rls.itest.ts`)
 
+### 7-9. 2026-12 의존성 업그레이드와 모바일 다듬기
+
+- **의존성.** Next 16.4.6 → 16.5.0, React 19.2.8 → 19.3.1, Prisma 7.10.0 → 7.10.1 외 마이너·패치만 올렸다.
+  `npm audit fix` 로 critical 2건(cross-spawn, websocket-driver)을 없앴다. 남은 high 7건은 firebase 의
+  Firestore(쓰지 않는다)와 prisma CLI 안쪽이라 실제로 닿는 경로가 없고, 고치려면 큰 버전 내림이 필요해 두었다.
+  TypeScript 7, ESLint 10, dotenv 18 같은 큰 버전업은 따로 한다. Next 16.5 의 `next dev` 가 `AGENTS.md` 에
+  업그레이드 안내 블록을 더한다
+- **아이폰 입력칸 확대.** 16px 보다 작은 입력칸을 누르면 사파리가 화면을 확대한다. 터치 기기
+  (`pointer: coarse`)에서는 입력칸 글자를 16px 로 맞추는 규칙을 `app/globals.css` 끝(레이어 밖)에 두었다
+- **문구.** 트레이너 홈의 "확인 필요한 회원" 을 "확인할 일" 로(한 회원이 여러 줄 나올 수 있어서),
+  회원 상세의 최근 수업에서 운동을 적지 않은 회차는 "운동 0개 · 0세트" 대신 "기록한 운동 없음"
+- **로컬 `.env` 주의.** 로컬 `.env` 의 `DATABASE_URL` 이 Supabase 를 가리킨다. 화면 점검은
+  `DATABASE_URL`·`DIRECT_URL` 을 로컬 Postgres 로 덮어쓴 채 `next dev` 를 띄워서 했다
+
 ## 8. 다음 작업
 
 ### 남은 것
