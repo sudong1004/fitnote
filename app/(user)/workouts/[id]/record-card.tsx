@@ -18,6 +18,7 @@ import {
   removeSet,
   updateSetValues,
 } from "../actions";
+import { useRestTimer, type RestInfo } from "./rest-timer";
 
 export type SetDto = {
   id: string;
@@ -76,6 +77,21 @@ function formatShortDate(iso: string) {
 }
 
 const SET_GRID = "grid grid-cols-[2.125rem_minmax(0,1fr)_minmax(0,1fr)_2.5rem_1.75rem] items-center gap-1.5";
+
+function formatNextSet(setNumber: number, weight: number | null, reps: number | null) {
+  return `${setNumber}세트 · ${weight ?? 0}kg × ${reps ?? 0}회`;
+}
+
+/** 세트 하나를 완료로 바꾼 직후, 휴식 타이머에 보여 줄 문구. 아직 안 한 다음 세트가 있으면 그 값을 미리 보여 준다. */
+function restInfoAfterComplete(done: SetDto, sets: SetDto[]): RestInfo {
+  const upcoming = sets.find((set) => set.setNumber > done.setNumber && !set.completed);
+  return {
+    label: `${done.setNumber}세트 끝`,
+    next: upcoming
+      ? formatNextSet(upcoming.setNumber, upcoming.weight, upcoming.reps)
+      : formatNextSet(sets.length + 1, done.weight, done.reps),
+  };
+}
 
 type SetPatch = { weight: number | null; reps: number | null; completed: boolean };
 
@@ -277,6 +293,8 @@ export function RecordCard({
   */
   const [sets, applyChange] = useOptimistic(record.sets, applySetChange);
   const [, startSetTransition] = useTransition();
+  // 개인 운동 화면에서 설정이 켜져 있을 때만 동작한다. 그 밖의 화면에서는 아무 일도 하지 않는다.
+  const restTimer = useRestTimer();
 
   function changeSet(change: SetChange, send: () => Promise<{ error: string | null }>) {
     setError(null);
@@ -291,6 +309,11 @@ export function RecordCard({
   function addSet() {
     const id = crypto.randomUUID();
     const defaults = nextSetDefaults();
+    // 세트를 마친 순간이므로 쉬는 시간을 잰다. 누른 그 순간에 시작해야 소리를 낼 수 있다.
+    restTimer.start({
+      label: `${sets.length + 1}세트 끝`,
+      next: formatNextSet(sets.length + 2, defaults.weight, defaults.reps),
+    });
     changeSet(
       {
         type: "add",
@@ -401,11 +424,14 @@ export function RecordCard({
                   key={set.id}
                   set={set}
                   showCompleteToggle={showCompleteToggle}
-                  onSave={(patch) =>
+                  onSave={(patch) => {
+                    if (patch.completed && !set.completed) {
+                      restTimer.start(restInfoAfterComplete(set, sets));
+                    }
                     changeSet({ type: "update", id: set.id, patch }, () =>
                       updateSetValues(sessionId, set.id, patch),
-                    )
-                  }
+                    );
+                  }}
                   onRemove={() =>
                     changeSet({ type: "remove", id: set.id }, () => removeSet(sessionId, set.id))
                   }

@@ -165,6 +165,8 @@ export default async function WorkoutSessionPage({
           sessionId={session.id}
           alwaysEditable={inProgress}
           readOnly={session.isPt}
+          // 몰아서 입력하는 기록은 쉬는 시간이 없다. 수업 기록은 읽기 전용이다.
+          restTimer={inProgress && !manual && !session.isPt}
           addSlot={
             <AddExerciseDrawer
               sessionId={session.id}

@@ -5,6 +5,7 @@ import { useState, type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 
+import { RestTimerProvider } from "./rest-timer";
 import {
   CollapsedRecord,
   RecordCard,
@@ -36,6 +37,7 @@ export function RecordList({
   readOnly = false,
   showCompleteToggle = true,
   ptOnly = false,
+  restTimer = false,
   addSlot,
 }: {
   sessionId: string;
@@ -48,6 +50,11 @@ export function RecordList({
   ptOnly?: boolean;
   /** 남이 적어 준 기록. 볼 수만 있다. */
   readOnly?: boolean;
+  /**
+   * 세트를 끝내면 휴식 타이머를 띄울 화면인지. 내가 지금 적고 있는 개인 운동에서만 켠다.
+   * 켜고 끄는 선택은 설정(내 정보 > 운동 설정)에 있고, 여기서는 자리만 만든다.
+   */
+  restTimer?: boolean;
   /**
    * 운동 추가 UI. 진행중 세션은 페이지 아래에 따로 두고, 완료된 세션은
    * 수정 모드일 때만 보여준다. 서버에서 만든 노드를 그대로 꽂는다.
@@ -67,7 +74,7 @@ export function RecordList({
   const currentId =
     openId && records.some((record) => record.id === openId) ? openId : defaultOpen;
 
-  return (
+  const content = (
     <div className="flex flex-col gap-3">
       {alwaysEditable || readOnly ? null : (
         <div className="flex items-center justify-between">
@@ -130,4 +137,6 @@ export function RecordList({
       {!alwaysEditable && !readOnly && editing && addSlot ? addSlot : null}
     </div>
   );
+
+  return restTimer ? <RestTimerProvider>{content}</RestTimerProvider> : content;
 }
