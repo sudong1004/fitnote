@@ -1,15 +1,8 @@
 import Link from "next/link";
 
-import {
-  ChevronDown,
-  ChevronRight,
-  Dumbbell,
-  Megaphone,
-  MessageSquare,
-  Pin,
-  UtensilsCrossed,
-} from "lucide-react";
+import { ChevronDown, ChevronRight, Dumbbell, Megaphone, MessageSquare, NotebookPen, Pin, UtensilsCrossed } from "lucide-react";
 
+import { ScreenHeader } from "@/components/layout/screen-header";
 import { requireUser } from "@/app/lib/dal";
 import { formatKstDateLabel, kstDaysAgo, toKstDateKey } from "@/lib/date";
 import { cn } from "@/lib/utils";
@@ -179,23 +172,21 @@ export default async function JournalPage({ searchParams }: PageProps<"/journal"
   }
 
   return (
-    <main className="mx-auto w-full max-w-md pt-4.5 pb-28">
-      <header className="flex items-end gap-2.5 px-5">
-        <div className="min-w-0 flex-1">
-          <h1 className="text-2xl font-extrabold tracking-tight">알림장</h1>
-          <p className="truncate text-[0.8125rem] text-muted-foreground">
-            트레이너 피드백과 내 기록이 모여요
-          </p>
-        </div>
-        {unreadCount > 0 ? (
-          <span className="shrink-0 rounded-full bg-primary px-3 py-1.5 text-xs font-bold text-white tabular-nums">
-            새 소식 {unreadCount}
-          </span>
-        ) : null}
-      </header>
-
+    <main className="mx-auto w-full max-w-md pb-28">
+      <ScreenHeader
+        icon={NotebookPen}
+        title="알림장"
+        subtitle="트레이너 피드백과 내 기록이 모여요"
+        right={
+          unreadCount > 0 ? (
+            <span className="shrink-0 rounded-full bg-primary px-3 py-1.5 text-xs font-bold text-white tabular-nums">
+              새 소식 {unreadCount}
+            </span>
+          ) : null
+        }
+      >
       {/* 밑줄 탭 */}
-      <nav aria-label="종류" className="mt-2.5 overflow-x-auto border-b border-line px-5">
+      <nav aria-label="종류" className="mt-2.5 overflow-x-auto border-b border-brand-mid/50 px-5">
         <ul className="flex w-max gap-4.5">
           {FILTERS.map((item) => {
             const active = item.key === filter;
@@ -219,6 +210,7 @@ export default async function JournalPage({ searchParams }: PageProps<"/journal"
           })}
         </ul>
       </nav>
+      </ScreenHeader>
 
       <div className="flex flex-col gap-3 px-4 pt-3.5">
         {visible.length === 0 ? (

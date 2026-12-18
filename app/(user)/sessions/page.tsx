@@ -1,7 +1,8 @@
 import Link from "next/link";
 
-import { CalendarClock, ChevronLeft, ChevronRight } from "lucide-react";
+import { CalendarClock, ChevronRight, Dumbbell } from "lucide-react";
 
+import { ScreenHeader } from "@/components/layout/screen-header";
 import { requireUser } from "@/app/lib/dal";
 import { formatKstDateLabel } from "@/lib/date";
 import { getMyPt, type MyPtContract } from "@/server/pt/pt.service";
@@ -164,18 +165,15 @@ export default async function MyPtPage() {
 
   return (
     <main className="pb-16">
-      <header className="flex items-center gap-2.5 px-4 pt-3.5 pb-2">
-        <Link
-          href="/profile"
-          aria-label="내 정보"
-          className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border text-ink"
-        >
-          <ChevronLeft className="size-4.5" aria-hidden />
-        </Link>
-        <h1 className="min-w-0 flex-1 text-[1.0625rem] font-bold">내 PT</h1>
-      </header>
+      <ScreenHeader
+        icon={Dumbbell}
+        title="내 PT"
+        subtitle="남은 횟수와 수업 일정"
+        backHref="/profile"
+        backLabel="내 정보"
+      />
 
-      <div className="flex flex-col gap-3 px-4 pt-1.5">
+      <div className="flex flex-col gap-3 px-4 pt-3.5">
         {contracts.length === 0 ? (
           <div className="rounded-[1.25rem] border border-border p-5">
             <span className="flex size-9 items-center justify-center rounded-xl bg-brand-muted text-primary">

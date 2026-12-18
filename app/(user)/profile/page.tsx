@@ -1,8 +1,9 @@
 import Link from "next/link";
 
-import { ChevronRight, LogOut, Pencil, ShieldCheck, TrendingUp } from "lucide-react";
+import { ChevronRight, LogOut, Pencil, ShieldCheck, TrendingUp, User } from "lucide-react";
 
 import { logout } from "@/app/actions/auth";
+import { ScreenHeader } from "@/components/layout/screen-header";
 import { requireUser } from "@/app/lib/dal";
 import { formatKstDateLabel } from "@/lib/date";
 import { getMyPt } from "@/server/pt/pt.service";
@@ -39,24 +40,22 @@ export default async function ProfilePage() {
 
   return (
     <main className="mx-auto w-full max-w-md pb-28">
-      <header className="flex items-center gap-3 px-5 pt-5.5 pb-2.5">
-        <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-brand-muted text-xl font-extrabold text-primary">
-          {user.name.slice(0, 1)}
-        </span>
-        <span className="min-w-0 flex-1">
-          <h1 className="truncate text-xl font-extrabold">{user.name}</h1>
-          <p className="truncate text-xs text-muted-foreground">{user.email}</p>
-        </span>
-        <Link
-          href="/profile/edit"
-          className="flex h-9 shrink-0 items-center gap-1 rounded-full border border-border px-3.5 text-[0.8125rem] font-bold text-ink hover:bg-surface"
-        >
-          <Pencil className="size-3.5" aria-hidden />
-          수정
-        </Link>
-      </header>
+      <ScreenHeader
+        icon={User}
+        title="내 정보"
+        subtitle={`${user.name} · ${user.email}`}
+        right={
+          <Link
+            href="/profile/edit"
+            className="flex h-9 shrink-0 items-center gap-1 rounded-full border border-border bg-white px-3.5 text-[0.8125rem] font-bold text-ink hover:bg-surface"
+          >
+            <Pencil className="size-3.5" aria-hidden />
+            수정
+          </Link>
+        }
+      />
 
-      <div className="flex flex-col gap-3 px-4 pt-1.5">
+      <div className="flex flex-col gap-3 px-4 pt-3.5">
         {/*
           내 PT. 홈의 "다음 PT" 카드는 다음 수업이 있을 때만 남은 횟수로 가는 문이 된다.
           계약은 있는데 일정이 안 잡힌 회원에게는 그 문이 없어서 여기에도 낸다.

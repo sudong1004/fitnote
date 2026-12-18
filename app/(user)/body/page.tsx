@@ -1,7 +1,8 @@
 import Link from "next/link";
 
-import { ChevronLeft, Plus, TrendingDown, X } from "lucide-react";
+import { Plus, TrendingDown, TrendingUp, X } from "lucide-react";
 
+import { ScreenHeader } from "@/components/layout/screen-header";
 import { requireUser } from "@/app/lib/dal";
 import { formatKstDateLabel } from "@/lib/date";
 import { BODY_GOAL_TYPES, getBodyOverview, METRIC } from "@/server/body/body.service";
@@ -28,20 +29,16 @@ export default async function BodyPage({ searchParams }: PageProps<"/body">) {
 
   return (
     <main className="pb-16">
-      <header className="flex items-center gap-2.5 px-4 pt-3.5 pb-1.5">
-        <Link
-          href="/profile"
-          aria-label="내 정보"
-          className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border text-ink"
-        >
-          <ChevronLeft className="size-4.5" aria-hidden />
-        </Link>
-        <h1 className="min-w-0 flex-1 text-[1.0625rem] font-bold">체성분</h1>
-      </header>
-
+      <ScreenHeader
+        icon={TrendingUp}
+        title="체성분"
+        subtitle="체중 · 체지방률 · 골격근량"
+        backHref="/profile"
+        backLabel="내 정보"
+      >
       <nav
         aria-label="지표"
-        className="mt-1.5 grid grid-cols-3 border-b border-line text-center"
+        className="mt-2 grid grid-cols-3 border-b border-brand-mid/50 text-center"
       >
         {trends.map((item) => {
           const active = item.type === selectedType;
@@ -62,6 +59,7 @@ export default async function BodyPage({ searchParams }: PageProps<"/body">) {
           );
         })}
       </nav>
+      </ScreenHeader>
 
       <div className="flex flex-col gap-3 px-4 pt-3.5">
         {message ? (

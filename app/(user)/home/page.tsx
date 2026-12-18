@@ -1,6 +1,5 @@
 import {
   Bell,
-  CalendarDays,
   ChevronRight,
   Dumbbell,
   Flame,
@@ -13,6 +12,7 @@ import Link from "next/link";
 
 import { requireUser } from "@/app/lib/dal";
 import { ElapsedTime } from "@/components/elapsed-time";
+import { MintBand } from "@/components/layout/screen-header";
 import {
   formatDuration,
   formatKstDateLabel,
@@ -153,16 +153,17 @@ export default async function HomePage({ searchParams }: PageProps<"/home">) {
     : workoutDays.size / 7;
 
   return (
-    <main className="flex flex-col gap-3 px-4 pt-4">
-      {/* 머리말: 아바타 · 이름 · 연속 기록 · 동그란 아이콘 버튼 */}
-      <header className="flex items-center gap-2.5 px-1 pb-0.5">
-        <span className="flex size-10.5 shrink-0 items-center justify-center rounded-full bg-brand-muted text-base font-extrabold text-primary">
-          {user.name.slice(0, 1)}
-        </span>
-        <span className="min-w-0 flex-1 leading-tight">
-          <span className="block truncate text-base font-bold">{user.name}님</span>
+    <main className="flex flex-col">
+      {/*
+        위쪽 민트 면: 인사말 · 일정 변경 알림 · 다음 PT · 운동 시작하기.
+        이 아래(7일 막대, 체중·식단, 최근 운동)는 흰 바탕에 예전 모양 그대로다.
+      */}
+      <MintBand className="flex flex-col gap-3 px-4 pt-5 pb-4.5">
+      {/* 머리말: 날짜(또는 연속 기록) 작은 줄 + 큰 인사말 + 알림 버튼. 캘린더는 하단 탭에 있다. */}
+      <header className="flex items-start gap-2.5 px-1 pb-0.5">
+        <span className="min-w-0 flex-1">
           {streak > 1 ? (
-            <span className="mt-0.5 inline-flex items-center gap-1 rounded-full bg-brand-muted px-2 py-0.5 text-[0.6875rem] font-bold text-primary">
+            <span className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[0.6875rem] font-bold text-primary">
               <Flame className="size-3" aria-hidden />
               {streak}일 연속 기록 중
             </span>
@@ -171,10 +172,12 @@ export default async function HomePage({ searchParams }: PageProps<"/home">) {
               {formatKstDateLabel(new Date())}
             </span>
           )}
+          <span className="mt-0.5 block text-2xl leading-tight font-extrabold tracking-tight">
+            {user.name}님,
+            <br />
+            오늘도 가볍게 시작해요
+          </span>
         </span>
-        <RoundLink href="/calendar" label="캘린더">
-          <CalendarDays className="size-[1.1875rem]" aria-hidden />
-        </RoundLink>
         <RoundLink
           href="/notifications"
           label={
@@ -196,7 +199,7 @@ export default async function HomePage({ searchParams }: PageProps<"/home">) {
         return (
           <div
             key={session.id}
-            className="flex items-center gap-2.5 rounded-2xl border-[1.5px] border-coral py-2.5 pr-2 pl-3.5"
+            className="flex items-center gap-2.5 rounded-2xl border-[1.5px] border-coral bg-white py-2.5 pr-2 pl-3.5"
           >
             <span className="min-w-0 flex-1">
               <span className="block text-[0.8125rem] font-bold">
@@ -219,27 +222,34 @@ export default async function HomePage({ searchParams }: PageProps<"/home">) {
       */}
       <Link
         href="/sessions"
-        className="relative flex items-center gap-3 overflow-hidden rounded-3xl bg-primary py-4.5 pr-4.5 pl-5 text-white"
+        className="relative flex items-center gap-3 overflow-hidden rounded-3xl bg-card py-4.5 pr-4.5 pl-5 text-ink"
       >
-        <Dumbbell
+        <svg
           aria-hidden
-          strokeWidth={1.6}
-          className="pointer-events-none absolute -right-4 -bottom-6 size-36 opacity-[0.08]"
-        />
+          viewBox="0 0 320 70"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-16 w-full"
+        >
+          <path
+            d="M0 28 C40 6 80 6 120 22 S200 50 240 30 S300 10 320 20 V70 H0 Z"
+            fill="var(--brand-mid)"
+            opacity="0.35"
+          />
+        </svg>
         <span className="relative min-w-0 flex-1">
-          <span className="block text-xs font-semibold text-white/75">
+          <span className="block text-xs font-semibold text-muted-foreground">
             {nextPt ? "다음 PT" : formatKstDateLabel(new Date())}
           </span>
           {nextPt && nextPtDays !== null ? (
             <>
-              <span className="mt-1 block text-[2.625rem] leading-none font-extrabold tracking-tight tabular-nums">
+              <span className="mt-1 block text-[2.625rem] leading-none font-extrabold tracking-tight text-primary tabular-nums">
                 {nextPtDays <= 0 ? "오늘" : `D-${nextPtDays}`}
               </span>
               <span className="mt-2 block text-[0.8125rem] font-semibold tabular-nums">
                 {formatKstDateLabel(nextPt.scheduledAt)}{" "}
                 {formatKstTimeLabel(nextPt.scheduledAt)}
               </span>
-              <span className="block truncate text-xs text-white/75">
+              <span className="block truncate text-xs text-muted-foreground">
                 {nextPt.trainerName} 트레이너 · {nextPt.durationMinutes}분
               </span>
             </>
@@ -265,7 +275,7 @@ export default async function HomePage({ searchParams }: PageProps<"/home">) {
       {activeSession ? (
         <Link
           href={`/workouts/${activeSession.id}`}
-          className="flex h-14 items-center rounded-full bg-ink pr-1.5 pl-5.5 text-white"
+          className="flex h-14 items-center rounded-full bg-primary pr-1.5 pl-5.5 text-white"
         >
           <span className="min-w-0 flex-1">
             <span className="block truncate text-[0.9375rem] font-bold">
@@ -292,7 +302,9 @@ export default async function HomePage({ searchParams }: PageProps<"/home">) {
           <StartWorkoutButton />
         </div>
       )}
+      </MintBand>
 
+      <div className="flex flex-col gap-3 px-4 pt-3.5">
       {/* 새 알림장 · 공지 */}
       {unread.total > 0 ? (
         <Link
@@ -605,6 +617,7 @@ export default async function HomePage({ searchParams }: PageProps<"/home">) {
           </ul>
         </section>
       ) : null}
+      </div>
     </main>
   );
 }
@@ -622,14 +635,14 @@ function RoundLink({
     <Link
       href={href}
       aria-label={label}
-      className="relative flex size-10.5 shrink-0 items-center justify-center rounded-full border border-border text-ink transition-colors hover:bg-surface"
+      className="relative flex size-10.5 shrink-0 items-center justify-center rounded-full border border-border bg-white text-ink transition-colors hover:bg-surface"
     >
       {children}
     </Link>
   );
 }
 
-/** 진행 링. 딥그린 카드 안에서 쓴다. */
+/** 진행 링. 흰 PT 카드 안에서 쓴다. */
 function ProgressRing({
   ratio,
   value,
@@ -651,7 +664,7 @@ function ProgressRing({
           cy="48"
           r={radius}
           fill="none"
-          stroke="rgb(255 255 255 / 14%)"
+          stroke="var(--brand-mid)"
           strokeWidth="9"
         />
         <circle
@@ -659,7 +672,7 @@ function ProgressRing({
           cy="48"
           r={radius}
           fill="none"
-          stroke="var(--brand)"
+          stroke="var(--primary)"
           strokeWidth="9"
           strokeLinecap="round"
           strokeDasharray={length}
@@ -669,7 +682,7 @@ function ProgressRing({
       </svg>
       <span className="absolute inset-0 flex flex-col items-center justify-center">
         <span className="text-xl leading-none font-extrabold tabular-nums">{value}</span>
-        <span className="text-[0.6875rem] text-white/75">{caption}</span>
+        <span className="text-[0.6875rem] text-muted-foreground">{caption}</span>
       </span>
     </span>
   );

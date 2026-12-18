@@ -17,7 +17,8 @@ test.describe("내 정보 수정", () => {
     await expect(page.getByText("저장했어요.")).toBeVisible();
 
     await page.goto("/profile");
-    await expect(page.getByRole("heading", { name: "바꾼이름" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "내 정보" })).toBeVisible();
+    await expect(page.getByText("바꾼이름", { exact: false }).first()).toBeVisible();
 
     await context.close();
   });
@@ -42,7 +43,8 @@ test.describe("내 정보 수정", () => {
 
     // 지금 기기는 로그인이 유지된다.
     await page.goto("/profile");
-    await expect(page.getByRole("heading", { name: "비번회원" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "내 정보" })).toBeVisible();
+    await expect(page.getByText("비번회원", { exact: false }).first()).toBeVisible();
 
     // 새 비밀번호로 다른 창에서 로그인된다.
     const other = await newPage(browser);
