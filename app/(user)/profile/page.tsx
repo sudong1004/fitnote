@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { ChevronRight, LogOut, Pencil, ShieldCheck, TrendingUp, User } from "lucide-react";
+import { ChevronRight, LogOut, Pencil, ShieldCheck, Timer, TrendingUp, User } from "lucide-react";
 
 import { logout } from "@/app/actions/auth";
 import { ScreenHeader } from "@/components/layout/screen-header";
@@ -89,6 +89,7 @@ export default async function ProfilePage() {
           {[
             { href: "/body", title: "내 몸", sub: "체중 · 체지방률 · 골격근량 · 목표", Icon: TrendingUp },
             { href: "/profile/sharing", title: "트레이너와 공유", sub: sharingText, Icon: ShieldCheck },
+            { href: "/profile/workout-settings", title: "운동 설정", sub: "휴식 타이머", Icon: Timer },
           ].map(({ href, title, sub, Icon }, index) => (
             <Link
               key={href}
