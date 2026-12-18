@@ -1,6 +1,5 @@
-import Link from "next/link";
-
-import { ChevronLeft } from "lucide-react";
+import { ScreenHeader } from "@/components/layout/screen-header";
+import { Camera } from "lucide-react";
 
 import { requireUser } from "@/app/lib/dal";
 import { formatKstDateLabel } from "@/lib/date";
@@ -39,23 +38,15 @@ export default async function NewDietPage({
 
   return (
     <main className="mx-auto w-full max-w-md pb-28">
-      <header className="flex items-center gap-2.5 px-4 pt-3.5 pb-2">
-        <Link
-          href={`/diet?date=${dateKey}`}
-          aria-label="식단으로"
-          className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border text-ink"
-        >
-          <ChevronLeft className="size-4.5" aria-hidden />
-        </Link>
-        <span className="min-w-0 flex-1">
-          <h1 className="text-[1.0625rem] font-bold">식단 남기기</h1>
-          <p className="truncate text-xs text-muted-foreground">
-            {formatKstDateLabel(new Date(`${dateKey}T00:00:00+09:00`))}
-          </p>
-        </span>
-      </header>
+      <ScreenHeader
+        icon={Camera}
+        title="식단 남기기"
+        subtitle={formatKstDateLabel(new Date(`${dateKey}T00:00:00+09:00`))}
+        backHref={`/diet?date=${dateKey}`}
+        backLabel="식단으로"
+      />
 
-      <form action={createDietRecord} className="flex flex-col gap-4 px-4 pt-1.5">
+      <form action={createDietRecord} className="flex flex-col gap-4 px-4 pt-3.5">
         <input type="hidden" name="date" value={dateKey} />
 
         {message ? (

@@ -1,6 +1,5 @@
-import Link from "next/link";
-
-import { ChevronLeft } from "lucide-react";
+import { ScreenHeader } from "@/components/layout/screen-header";
+import { ShieldCheck } from "lucide-react";
 
 import { requireUser } from "@/app/lib/dal";
 import { getMySharing } from "@/server/sharing/sharing.service";
@@ -63,18 +62,15 @@ export default async function SharingPage({
 
   return (
     <main className="mx-auto w-full max-w-md pb-28">
-      <header className="flex items-center gap-2.5 px-4 pt-3.5 pb-2">
-        <Link
-          href="/profile"
-          aria-label="내 정보"
-          className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border text-ink"
-        >
-          <ChevronLeft className="size-4.5" aria-hidden />
-        </Link>
-        <h1 className="min-w-0 flex-1 text-[1.0625rem] font-bold">트레이너와 공유</h1>
-      </header>
+      <ScreenHeader
+        icon={ShieldCheck}
+        title="트레이너와 공유"
+        subtitle="내가 켠 항목만 보여요"
+        backHref="/profile"
+        backLabel="내 정보"
+      />
 
-      <div className="flex flex-col gap-3 px-4 pt-1.5">
+      <div className="flex flex-col gap-3 px-4 pt-3.5">
         <p className="mx-1 text-sm leading-normal">내가 켠 항목만 담당 트레이너에게 보여요.</p>
 
         <div

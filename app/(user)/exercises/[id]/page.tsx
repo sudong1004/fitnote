@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import { Dumbbell, Plus } from "lucide-react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 
@@ -8,7 +8,7 @@ import {
   MuscleFigure,
   levelsForBodyPart,
 } from "@/components/fitness/muscle-figure";
-import { PageHeader } from "@/components/layout/page-header";
+import { ScreenHeader } from "@/components/layout/screen-header";
 
 import { requireUser } from "@/app/lib/dal";
 import {
@@ -84,7 +84,7 @@ export default async function ExerciseDetailPage({
 
   return (
     <main className="flex flex-col pb-6">
-      <PageHeader
+      <ScreenHeader icon={Dumbbell}
         backHref="/exercises"
         backLabel="운동 목록"
         title={exercise.name}
@@ -111,7 +111,7 @@ export default async function ExerciseDetailPage({
         }
       />
 
-      <div className="flex flex-col gap-3 px-4 pt-1.5">
+      <div className="flex flex-col gap-3 px-4 pt-3.5">
       {/* 어느 근육을 쓰는지 그림과 글자로 함께 보여 준다. */}
       <section className="flex items-center gap-3.5 rounded-[1.375rem] bg-[#f7f8f7] px-4 py-3.5">
         {BODY_PART_MUSCLES[exercise.bodyPart].main.length > 0 ? (

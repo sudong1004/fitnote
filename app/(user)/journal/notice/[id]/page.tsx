@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 
-import { PageHeader } from "@/components/layout/page-header";
+import { Megaphone } from "lucide-react";
+import { ScreenHeader } from "@/components/layout/screen-header";
 
 import { requireUser } from "@/app/lib/dal";
 import { formatKstDateLabel } from "@/lib/date";
@@ -24,8 +25,8 @@ export default async function NoticeDetailPage({
 
   return (
     <main className="mx-auto w-full max-w-md pb-28">
-      <PageHeader backHref="/journal" backLabel="알림장으로" title="공지" />
-      <div className="flex flex-col gap-3.5 px-4 pt-1.5">
+      <ScreenHeader icon={Megaphone} backHref="/journal" backLabel="알림장으로" title="공지" />
+      <div className="flex flex-col gap-3.5 px-4 pt-3.5">
         <section>
           <span className="inline-block rounded-full border border-brand px-2.25 py-0.5 text-[0.6875rem] font-bold text-primary">
             공지

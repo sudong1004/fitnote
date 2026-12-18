@@ -1,5 +1,6 @@
-import { PageHeader } from "@/components/layout/page-header";
+import { ScreenHeader } from "@/components/layout/screen-header";
 
+import { Target } from "lucide-react";
 import { requireUser } from "@/app/lib/dal";
 import { toKstDateKey } from "@/lib/date";
 import {
@@ -29,8 +30,8 @@ export default async function GoalPage({
 
   return (
     <main className="pb-16">
-      <PageHeader backHref="/body" backLabel="체성분으로" title="목표 정하기" />
-      <div className="px-4 pt-1.5">
+      <ScreenHeader icon={Target} backHref="/body" backLabel="체성분으로" title="목표 정하기" />
+      <div className="px-4 pt-3.5">
       <p className="mx-1 text-[0.8125rem] leading-relaxed text-muted-foreground">
         지금 값은 적지 않아도 돼요. 기록을 남기면 알아서 따라와요.
       </p>

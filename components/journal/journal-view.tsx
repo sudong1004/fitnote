@@ -1,6 +1,7 @@
 import Link from "next/link";
 
-import { ChevronLeft, Download } from "lucide-react";
+import { ScreenHeader } from "@/components/layout/screen-header";
+import { Download, NotebookPen } from "lucide-react";
 
 import { CommentForm } from "@/app/(user)/journal/[id]/comment-form";
 import { EquipmentIcon } from "@/components/fitness/equipment-icon";
@@ -70,18 +71,14 @@ export function JournalView({
 
   return (
     <main className="mx-auto w-full max-w-md pb-28">
-      <header className="flex items-center gap-2.5 px-4 pt-3.5 pb-2">
-        <Link
-          href={backHref}
-          aria-label={`${backLabel}(으)로 돌아가기`}
-          className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border text-ink"
-        >
-          <ChevronLeft className="size-4.5" aria-hidden />
-        </Link>
-        <b className="min-w-0 flex-1 truncate text-[1.0625rem]">{backLabel}</b>
-      </header>
+      <ScreenHeader
+        icon={NotebookPen}
+        title={backLabel}
+        backHref={backHref}
+        backLabel={`${backLabel}(으)로 돌아가기`}
+      />
 
-      <div className="flex flex-col gap-3.5 px-4 pt-1.5">
+      <div className="flex flex-col gap-3.5 px-4 pt-3.5">
         {preview ? (
           <p className="rounded-[0.875rem] bg-[#f7f8f7] px-3 py-2 text-xs text-muted-foreground">
             회원에게 보이는 화면 미리보기
