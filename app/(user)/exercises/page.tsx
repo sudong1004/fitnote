@@ -1,7 +1,8 @@
 import Link from "next/link";
 
-import { Plus } from "lucide-react";
+import { Dumbbell, Plus } from "lucide-react";
 
+import { ScreenHeader } from "@/components/layout/screen-header";
 import { requireUser } from "@/app/lib/dal";
 import {
   BODY_PART_LABEL,
@@ -97,24 +98,22 @@ export default async function ExercisesPage({
   }
 
   return (
-    <main className="flex flex-col pt-4">
-      <header className="flex items-start justify-between gap-3 px-5">
-        <div>
-          <h1 className="text-2xl font-extrabold tracking-tight">운동</h1>
-          <p className="mt-0.5 text-[0.8125rem] text-muted-foreground">
-            부위·기구별로 찾고, 하트로 모아 둬요
-          </p>
-        </div>
-        <Link
-          href="/exercises/new"
-          className="mt-1 flex h-9.5 shrink-0 items-center gap-1 rounded-full border border-border px-3.5 text-[0.8125rem] font-bold"
-        >
-          <Plus className="size-3.5" aria-hidden />새 운동
-        </Link>
-      </header>
-
+    <main className="flex flex-col">
+      <ScreenHeader
+        icon={Dumbbell}
+        title="운동"
+        subtitle="부위·기구별로 찾고, 하트로 모아 둬요"
+        right={
+          <Link
+            href="/exercises/new"
+            className="flex h-9.5 shrink-0 items-center gap-1 rounded-full border border-border bg-white px-3.5 text-[0.8125rem] font-bold"
+          >
+            <Plus className="size-3.5" aria-hidden />새 운동
+          </Link>
+        }
+      >
       {/* 밑줄 탭: 전체 / 즐겨찾기 / 내 운동 */}
-      <nav aria-label="목록 범위" className="mt-2 flex gap-5 border-b border-line px-5">
+      <nav aria-label="목록 범위" className="mt-2 flex gap-5 border-b border-brand-mid/50 px-5">
         {(
           [
             { label: "전체", value: "all" },
@@ -141,6 +140,7 @@ export default async function ExercisesPage({
           );
         })}
       </nav>
+      </ScreenHeader>
 
       <div className="flex flex-col gap-3 px-4 pt-3.5">
         <ExerciseFilters total={pagination.total} />

@@ -59,7 +59,7 @@ export function StartWorkoutButton() {
         type="button"
         disabled={pending}
         onClick={() => run("ask")}
-        className="flex h-14 w-full items-center rounded-full bg-ink pr-1.5 pl-5.5 text-left text-white transition-transform active:scale-[0.99] disabled:opacity-70"
+        className="flex h-14 w-full items-center rounded-full bg-primary pr-1.5 pl-5.5 text-left text-white transition-transform active:scale-[0.99] disabled:opacity-70"
       >
         <span className="flex-1 text-[0.9375rem] font-bold">운동 시작하기</span>
         <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand text-ink">

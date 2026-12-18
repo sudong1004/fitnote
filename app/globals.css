@@ -51,6 +51,7 @@
   --color-success-foreground: var(--success-foreground);
   --color-brand-mid: var(--brand-mid);
   --color-brand-muted: var(--brand-muted);
+  --color-wash: var(--wash);
   --color-brand-strong: var(--brand-strong);
   --color-brand-foreground: var(--brand-foreground);
   --color-brand: var(--brand);
@@ -110,6 +111,7 @@
   --brand-strong: #2f6b53;
   --brand-mid: #a8e6cf;
   --brand-muted: #e7f6ef;
+  --wash: #f1f7f4;
 
   /* 보조 영역 */
   --secondary: #f5f6f5;

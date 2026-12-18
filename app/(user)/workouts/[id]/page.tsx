@@ -1,7 +1,7 @@
-import { ChevronLeft, Trophy } from "lucide-react";
-import Link from "next/link";
+import { Dumbbell, Trophy } from "lucide-react";
 import { notFound } from "next/navigation";
 
+import { ScreenHeader } from "@/components/layout/screen-header";
 import { requireUser } from "@/app/lib/dal";
 import { formatKstDateLabel } from "@/lib/date";
 import { ElapsedTime } from "@/components/elapsed-time";
@@ -64,40 +64,42 @@ export default async function WorkoutSessionPage({
   const addedExerciseIds = session.records.map((record) => record.exercise.id);
 
   return (
-    <main className="flex flex-col gap-3 px-4 pt-3.5">
-      <header className="flex items-center gap-2.5">
-        <Link
-          href="/home"
-          aria-label="홈으로"
-          className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border text-ink"
-        >
-          <ChevronLeft className="size-4.5" />
-        </Link>
-        <span className="flex min-w-0 flex-1 items-center gap-1.5">
-          <h1 className="min-w-0 truncate text-[1.0625rem] font-extrabold">
-            {manual
-              ? formatKstDateLabel(session.startedAt)
-              : inProgress
-                ? "운동 중"
-                : "운동 기록"}
-          </h1>
-          {session.isPt ? (
-            <span className="shrink-0 rounded-full border border-brand px-2 py-px text-[0.6875rem] font-bold text-primary">
-              PT
+    <main className="flex flex-col">
+      <ScreenHeader
+        icon={Dumbbell}
+        title={
+          <span className="flex items-center gap-1.5">
+            <span className="truncate">
+              {manual
+                ? formatKstDateLabel(session.startedAt)
+                : inProgress
+                  ? "운동 중"
+                  : "운동 기록"}
             </span>
-          ) : null}
-          {manual && inProgress ? (
-            <span className="shrink-0 rounded-full border border-input px-2 py-px text-[0.6875rem] font-bold text-muted-foreground">
-              기록 입력 중
-            </span>
-          ) : null}
-        </span>
-        {session.elapsedSec !== null && inProgress && !manual ? (
-          <span className="shrink-0 rounded-full bg-brand-muted px-3 py-1.5 text-[0.8125rem] font-extrabold text-primary tabular-nums">
-            <ElapsedTime initialSeconds={session.elapsedSec} />
+            {session.isPt ? (
+              <span className="shrink-0 rounded-full border border-brand bg-white px-2 py-px text-[0.6875rem] font-bold text-primary">
+                PT
+              </span>
+            ) : null}
+            {manual && inProgress ? (
+              <span className="shrink-0 rounded-full border border-input bg-white px-2 py-px text-[0.6875rem] font-bold text-muted-foreground">
+                기록 입력 중
+              </span>
+            ) : null}
           </span>
-        ) : null}
-      </header>
+        }
+        backHref="/home"
+        backLabel="홈으로"
+        right={
+          session.elapsedSec !== null && inProgress && !manual ? (
+            <span className="shrink-0 rounded-full bg-white px-3 py-1.5 text-[0.8125rem] font-extrabold text-primary tabular-nums">
+              <ElapsedTime initialSeconds={session.elapsedSec} />
+            </span>
+          ) : null
+        }
+      />
+
+      <div className="flex flex-col gap-3 px-4 pt-3.5">
 
       {/*
         누가 적어 준 기록인지 밝힌다. 고칠 수 없는 화면을 이유 없이 내놓으면
@@ -195,6 +197,7 @@ export default async function WorkoutSessionPage({
           <FinishWorkoutButton sessionId={session.id} manual={manual} />
         </div>
       ) : null}
+      </div>
     </main>
   );
 }

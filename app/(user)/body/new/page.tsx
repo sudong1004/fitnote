@@ -1,5 +1,6 @@
-import { PageHeader } from "@/components/layout/page-header";
+import { ScreenHeader } from "@/components/layout/screen-header";
 
+import { Scale } from "lucide-react";
 import { requireUser } from "@/app/lib/dal";
 import { toKstDateKey } from "@/lib/date";
 import { listBodyRecords, METRIC } from "@/server/body/body.service";
@@ -42,8 +43,8 @@ export default async function NewBodyRecordPage({
 
   return (
     <main className="pb-16">
-      <PageHeader backHref="/body" backLabel="체성분으로" title="오늘 잰 몸" />
-      <div className="px-4 pt-1.5">
+      <ScreenHeader icon={Scale} backHref="/body" backLabel="체성분으로" title="오늘 잰 몸" />
+      <div className="px-4 pt-3.5">
       <p className="mx-1 text-[0.8125rem] leading-relaxed text-muted-foreground">
         아는 것만 채우면 돼요. 같은 날 다시 적으면 덮어써요.
       </p>

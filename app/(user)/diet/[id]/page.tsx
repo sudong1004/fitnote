@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 
 import { UtensilsCrossed } from "lucide-react";
 
-import { PageHeader } from "@/components/layout/page-header";
+import { ScreenHeader } from "@/components/layout/screen-header";
 
 import { requireUser } from "@/app/lib/dal";
 import { formatKstDateLabel, toKstDateKey } from "@/lib/date";
@@ -58,7 +58,7 @@ export default async function DietDetailPage({
 
   return (
     <main className="mx-auto w-full max-w-md pb-28">
-      <PageHeader
+      <ScreenHeader icon={UtensilsCrossed}
         backHref={`/diet?date=${dateKey}`}
         backLabel="식단으로"
         title={`${MEAL_LABEL[diet.mealType]} 식단`}
@@ -71,7 +71,7 @@ export default async function DietDetailPage({
         }
       />
 
-      <div className="flex flex-col gap-3 px-4 pt-1.5">
+      <div className="flex flex-col gap-3 px-4 pt-3.5">
         {diet.imageUrl ? (
           // 서명 주소는 열 때마다 값이 달라 이미지 최적화 캐시가 매번 빗나간다.
           // eslint-disable-next-line @next/next/no-img-element

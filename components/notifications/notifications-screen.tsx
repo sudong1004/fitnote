@@ -1,12 +1,6 @@
-import {
-  Bell,
-  CalendarClock,
-  CalendarDays,
-  Clock,
-  Megaphone,
-  NotebookPen,
-} from "lucide-react";
+import { Bell, CalendarClock, CalendarDays, Clock, Megaphone, NotebookPen } from "lucide-react";
 
+import { ScreenHeader } from "@/components/layout/screen-header";
 import { requireUser } from "@/app/lib/dal";
 import { formatKstDateLabel, kstDaysAgo, toKstDateKey } from "@/lib/date";
 import {
@@ -76,26 +70,23 @@ export async function NotificationsScreen() {
 
   return (
     <main className="flex flex-col pb-8">
-      <header className="flex items-center gap-2.5 px-4 pt-3.5 pb-2">
-        <BackButton />
-        <h1 className="min-w-0 flex-1 text-[1.0625rem] font-bold">
-          알림
-          {unreadCount > 0 ? (
-            <span className="ml-1.5 text-[0.8125rem] font-semibold text-muted-foreground tabular-nums">
-              {unreadCount}개 안 읽음
-            </span>
-          ) : null}
-        </h1>
-        {unreadCount > 0 ? (
-          <form action={markAllNotificationsReadAction} className="shrink-0">
-            <button type="submit" className="text-[0.8125rem] font-bold text-primary">
-              모두 읽음
-            </button>
-          </form>
-        ) : null}
-      </header>
+      <ScreenHeader
+        icon={Bell}
+        title="알림"
+        subtitle={unreadCount > 0 ? `${unreadCount}개 안 읽음` : undefined}
+        back={<BackButton />}
+        right={
+          unreadCount > 0 ? (
+            <form action={markAllNotificationsReadAction} className="shrink-0">
+              <button type="submit" className="text-[0.8125rem] font-bold text-primary">
+                모두 읽음
+              </button>
+            </form>
+          ) : null
+        }
+      />
 
-      <div className="flex flex-col px-4 pt-1">
+      <div className="flex flex-col px-4 pt-2.5">
         {notifications.length === 0 ? (
           <div className="mt-4 flex flex-col items-center rounded-[1.25rem] bg-[#f7f8f7] px-6 py-12 text-center">
             <span className="flex size-12 items-center justify-center rounded-full bg-brand-muted text-primary">

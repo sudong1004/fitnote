@@ -1,11 +1,7 @@
-import {
-  ChevronLeft,
-  ChevronRight,
-  Dumbbell,
-  UtensilsCrossed,
-} from "lucide-react";
+import { CalendarClock, ChevronLeft, ChevronRight, Dumbbell, UtensilsCrossed } from "lucide-react";
 import Link from "next/link";
 
+import { ScreenHeader } from "@/components/layout/screen-header";
 import { requireUser } from "@/app/lib/dal";
 import {
   buildMonthGrid,
@@ -67,33 +63,41 @@ export default async function CalendarPage({
   const ptDayCount = monthEntries.filter(([, entry]) => entry.hasPt).length;
 
   return (
-    <main className="flex flex-col gap-3.5 pt-4.5">
-      <header className="flex items-center gap-2 px-5">
-        <div className="min-w-0 flex-1">
-          <h1 className="text-2xl font-extrabold tracking-tight">캘린더</h1>
-          <p className="truncate text-[0.8125rem] text-muted-foreground tabular-nums">
+    <main className="flex flex-col gap-3.5">
+      <ScreenHeader
+        icon={CalendarClock}
+        title="캘린더"
+        subtitle={
+          <>
             {monthNumber}월 <b className="text-primary">{workoutDayCount}일</b> 운동
             {ptDayCount > 0 ? ` · PT ${ptDayCount}일` : ""}
-          </p>
-        </div>
-        <Link
-          href={monthHref(shiftMonthKey(month, -1))}
-          aria-label="이전 달"
-          className="flex size-9 shrink-0 items-center justify-center rounded-full border border-border text-ink hover:bg-surface"
-        >
-          <ChevronLeft className="size-4" />
-        </Link>
-        <p className="shrink-0 text-sm font-bold tabular-nums">
-          {year}년 {monthNumber}월
-        </p>
-        <Link
-          href={monthHref(shiftMonthKey(month, 1))}
-          aria-label="다음 달"
-          className="flex size-9 shrink-0 items-center justify-center rounded-full border border-border text-ink hover:bg-surface"
-        >
-          <ChevronRight className="size-4" />
-        </Link>
-      </header>
+          </>
+        }
+        right={
+          <span className="flex items-center gap-1.5">
+            <Link
+              href={monthHref(shiftMonthKey(month, -1))}
+              aria-label="이전 달"
+              className="flex size-8.5 shrink-0 items-center justify-center rounded-full border border-border bg-white text-ink hover:bg-surface"
+            >
+              <ChevronLeft className="size-4" />
+            </Link>
+            <p
+              aria-label={`${year}년 ${monthNumber}월`}
+              className="shrink-0 text-[0.8125rem] font-bold tabular-nums"
+            >
+              {monthNumber}월
+            </p>
+            <Link
+              href={monthHref(shiftMonthKey(month, 1))}
+              aria-label="다음 달"
+              className="flex size-8.5 shrink-0 items-center justify-center rounded-full border border-border bg-white text-ink hover:bg-surface"
+            >
+              <ChevronRight className="size-4" />
+            </Link>
+          </span>
+        }
+      />
 
       <div className="flex flex-col gap-3.5 px-4">
         <section className="rounded-[1.375rem] border border-border px-2 py-3">

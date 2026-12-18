@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { Camera, ChevronLeft, ChevronRight, UtensilsCrossed } from "lucide-react";
 
+import { ScreenHeader } from "@/components/layout/screen-header";
 import { requireUser } from "@/app/lib/dal";
 import { formatKstDateLabel, formatKstTimeLabel, toKstDateKey } from "@/lib/date";
 import {
@@ -50,24 +51,23 @@ export default async function DietPage({ searchParams }: PageProps<"/diet">) {
 
   return (
     <main className="mx-auto w-full max-w-md pb-28">
-      <header className="flex items-center gap-2.5 px-4 pt-3.5 pb-2">
-        <Link
-          href="/home"
-          aria-label="홈으로"
-          className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border text-ink"
-        >
-          <ChevronLeft className="size-4.5" aria-hidden />
-        </Link>
-        <h1 className="min-w-0 flex-1 text-[1.0625rem] font-bold">식단</h1>
-        <Link
-          href={`/calendar?date=${dateKey}`}
-          className="flex h-9 shrink-0 items-center rounded-full border border-border px-3.5 text-[0.8125rem] font-bold"
-        >
-          캘린더
-        </Link>
-      </header>
+      <ScreenHeader
+        icon={UtensilsCrossed}
+        title="식단"
+        subtitle="오늘의 기록"
+        backHref="/home"
+        backLabel="홈으로"
+        right={
+          <Link
+            href={`/calendar?date=${dateKey}`}
+            className="flex h-9 shrink-0 items-center rounded-full border border-border bg-white px-3.5 text-[0.8125rem] font-bold"
+          >
+            캘린더
+          </Link>
+        }
+      />
 
-      <div className="flex flex-col gap-3 px-4 pt-1.5">
+      <div className="flex flex-col gap-3 px-4 pt-3.5">
         <nav aria-label="날짜 이동" className="flex items-center gap-2">
           <Link
             href={`/diet?date=${prev}`}
